@@ -1,0 +1,53 @@
+{
+  "name": "skillsmith",
+  "version": "0.1.0",
+  "description": "Write, test, and share AI agent skills — like npm for agent capabilities",
+  "bin": {
+    "skillsmith": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "node --experimental-vm-modules node_modules/.bin/jest --passWithNoTests",
+    "prebuild": "rm -rf dist"
+  },
+  "keywords": [
+    "ai-agent",
+    "claude",
+    "cursor",
+    "opencode",
+    "skill",
+    "cli",
+    "agent-skills",
+    "skill-development",
+    "prompt-engineering",
+    "ai-tools",
+    "developer-tools",
+    "npm-for-skills",
+    "solo-founder",
+    "open-source"
+  ],
+  "author": "FMATheNomad",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FMATheNomad/skillsmith"
+  },
+  "type": "module",
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "commander": "^12.0.0",
+    "fs-extra": "^11.2.0",
+    "gray-matter": "^4.0.3",
+    "js-yaml": "^4.1.0",
+    "ora": "^8.0.1"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "^11.0.4",
+    "@types/jest": "^29.5.12",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^20.11.19",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.2",
+    "typescript": "^5.4.2"
+  }
+}

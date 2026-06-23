@@ -1,0 +1,10 @@
+{
+  "skills": [
+    {
+      "name": "typescript-expert",
+      "description": "Expert TypeScript development rules",
+      "glob": "*.ts",
+      "file": ".cursor/rules/typescript-expert.mdc"
+    }
+  ]
+}

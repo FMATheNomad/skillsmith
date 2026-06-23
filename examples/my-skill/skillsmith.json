@@ -1,0 +1,13 @@
+{
+  "name": "my-skill",
+  "version": "0.1.0",
+  "description": "A sample skill demonstrating skillsmith features",
+  "author": "FMATheNomad",
+  "license": "MIT",
+  "frameworks": ["claude", "cursor", "opencode"],
+  "keywords": ["code-review", "ai-agent", "skill"],
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/FMATheNomad/my-skill"
+  }
+}

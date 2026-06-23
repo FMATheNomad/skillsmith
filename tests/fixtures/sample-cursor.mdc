@@ -1,0 +1,7 @@
+---
+description: A sample Cursor rule for testing
+globs: *.ts, *.tsx
+---
+You are an expert TypeScript developer.
+Always prefer type safety.
+Use interfaces over types where possible.
