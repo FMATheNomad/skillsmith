@@ -2,110 +2,112 @@
 
 # ⚒️ skillsmith
 
-### *Stop writing AI agent skills by hand. Write once, export to Claude Code, Cursor & OpenCode — like npm for agent capabilities.*
+### *"Stop writing AI agent skills by hand. Write once, export to Claude Code, Cursor & OpenCode."*
 
-[![GitHub Release](https://img.shields.io/github/v/release/FMATheNomad/skillsmith?style=for-the-badge&logo=github&color=blue)](https://github.com/FMATheNomad/skillsmith/releases)
-[![GitHub Stars](https://img.shields.io/github/stars/FMATheNomad/skillsmith?style=for-the-badge&logo=github&color=yellow)](https://github.com/FMATheNomad/skillsmith/stargazers)
-[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%E2%9D%A4%EF%B8%8F-30363D?style=for-the-badge&logo=githubsponsors)](https://github.com/sponsors/FMATheNomad)
-[![GitHub License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
-[![npm version](https://img.shields.io/npm/v/skillsmith?style=for-the-badge&logo=npm&color=red)](https://www.npmjs.com/package/skillsmith)
-[![OpenCode](https://img.shields.io/badge/OpenCode-%20-6C47FF?style=for-the-badge&logo=opencode)](https://opencode.ai)
-[![CI](https://img.shields.io/github/actions/workflow/status/FMATheNomad/skillsmith/ci.yml?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/FMATheNomad/skillsmith/actions)
-
----
-
-# ⭐️ Support This Project ⭐️
-
-**This is a free, open-source CLI tool built by a solo founder. If it saves you from writing one more skill format by hand, please:**
-
-[![Star](https://img.shields.io/badge/⭐️_Star_this_repo-Support_the_project-yellow?style=for-the-badge)](https://github.com/FMATheNomad/skillsmith/stargazers)
-[![Sponsor](https://img.shields.io/badge/%E2%9D%A4%EF%B8%8F_Sponsor_on_GitHub-Support_the_creator-30363D?style=for-the-badge&logo=githubsponsors)](https://github.com/sponsors/FMATheNomad)
-
-**Every star & sponsor helps a solo founder keep building free tools for the community.** 🙏
+[![npm version](https://img.shields.io/npm/v/skillsmith?color=blue&logo=npm&logoColor=white)](https://www.npmjs.com/package/skillsmith)
+[![GitHub Release](https://img.shields.io/github/v/release/FMATheNomad/skillsmith?logo=github)](https://github.com/FMATheNomad/skillsmith/releases)
+[![GitHub Stars](https://img.shields.io/github/stars/FMATheNomad/skillsmith?logo=github&color=yellow)](https://github.com/FMATheNomad/skillsmith/stargazers)
+[![License](https://img.shields.io/github/license/FMATheNomad/skillsmith)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/FMATheNomad/skillsmith/ci.yml?logo=github)](.github/workflows/ci.yml)
+[![Sponsor](https://img.shields.io/badge/sponsor-❤️-red?logo=github)](https://github.com/sponsors/FMATheNomad)
+[![OpenCode](https://img.shields.io/badge/OpenCode-%20-6C47FF?logo=opencode)](https://opencode.ai)
+[![Downloads](https://img.shields.io/npm/dm/skillsmith?color=success)](https://www.npmjs.com/package/skillsmith)
 
 ---
 
-> **Tired of manually writing AI agent skills in 3 different formats?** Write one canonical skill file → export to Claude Code, Cursor, and OpenCode automatically. Test with simulated prompts. Publish to the community registry. All from your terminal.
+**Write AI agent skills in one canonical format → export to Claude Code, Cursor, and OpenCode with a single command.**
 
-skillsmith is a **zero-config CLI** that scaffolds, validates, tests, and exports AI agent skills across every major framework.
+`npm install -g skillsmith` → `skillsmith init my-skill` → `skillsmith export . --all` → done.
 
 </div>
 
 ---
 
-## 🆚 Why Not Just Write Raw SKILL.md Files?
+## 🚨 The Problem
 
-| Feature | Raw SKILL.md (Manual) | **skillsmith** |
-|---------|----------------------|----------------|
-| 📝 **Write once** | Rewrite for each framework | **One canonical format → export to all** |
-| 🧪 **Testing** | Manual trial & error | **Built-in sandbox with prompt simulation** |
-| ✅ **Validation** | None — typo = broken skill | **Auto-validate structure + frontmatter + files** |
-| 🔄 **Framework exports** | Manual copy-paste | **`skillsmith export --all`** |
-| 📦 **Versioning** | git only | **`skillsmith.json` with semver** |
-| 🔍 **Discoverability** | Word of mouth | **GitHub-based registry** |
-| 🔓 **Cost** | Your time | **Free, MIT licensed** |
+AI agents are only as good as the skills you give them. But every framework has its own format:
 
-## 🆚 vs Other Skill Management Tools
+- **Claude Code** uses `[Name]` metadata blocks in markdown
+- **Cursor** uses YAML frontmatter in `.mdc` files
+- **OpenCode** uses YAML frontmatter in `.md` files
 
-| Feature | skillsmith | Manual Scripts | Copied Templates |
-|---------|-----------|----------------|------------------|
-| **Multi-framework** | ✅ Claude, Cursor, OpenCode | ❌ One at a time | ❌ One at a time |
-| **CLI-first** | ✅ `npm i -g skillsmith` | ❌ No CLI | ❌ No CLI |
-| **Skill testing** | ✅ Prompt simulation | ❌ | ❌ |
-| **Registry** | ✅ GitHub-based (free) | ❌ | ❌ |
-| **Install** | ✅ One command | ❌ Bash scripts | ❌ git clone |
-| **License** | ✅ MIT | ✅ MIT | ❌ Varies |
+**The result?** You write the same skill 3 times. Or you pick one framework and pray it works everywhere. Or worse — you don't write skills at all because the friction is too high.
 
-## ✨ Features
+Every time a new framework comes out, skill authors scramble to rewrite their entire collection. **With skillsmith, you write once and ship everywhere.**
 
-| Feature | Description |
-|---------|-------------|
-| **📝 Write Once, Export Anywhere** | One `SKILL.md` → Claude Code, Cursor, OpenCode automatically |
-| **🧪 Built-in Skill Tester** | Validate syntax + simulate prompts without an LLM |
-| **🔌 Framework-Native Outputs** | Claude `[Name]` format, Cursor `.mdc`, OpenCode frontmatter — all correct |
-| **📦 Registry-Ready** | Publish to GitHub-based registry with `skillsmith publish` |
-| **🎯 Zero Config** | Install via npm, no API keys, no accounts required |
-| **🔓 Open Source** | MIT licensed. Free forever. Built by a solo founder. |
-
-## 📦 Installation
+## 🎯 What skillsmith Does
 
 ```bash
+# Create a skill in 1 second
+skillsmith init my-skill
+
+# Validate and test it
+skillsmith test ./my-skill
+
+# Export to every framework at once
+skillsmith export ./my-skill --all
+```
+
+### Real Output From a Real Skill Test
+
+```
+skillsmith — Testing my-skill v0.1.0
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✔ SKILL.md format valid
+✔ skillsmith.json valid
+✔ Framework compatibility: claude ✅ cursor ✅ opencode ✅
+✔ Prompt simulation: 4/4 passed
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+All checks passed.
+```
+
+**One skill file. Three frameworks. Zero manual copying.** ✅
+
+---
+
+## 📊 Why skillsmith? (vs Alternatives)
+
+| Feature | skillsmith | Raw SKILL.md (Manual) | Bash Scripts | Copied Templates |
+|---------|-----------|----------------------|--------------|------------------|
+| Multi-framework export | ✅ **Claude, Cursor, OpenCode** | ❌ One format only | ❌ One at a time | ❌ One at a time |
+| Skill validation | ✅ **Structure + frontmatter + files** | ❌ None | ❌ None | ❌ None |
+| Built-in testing | ✅ **Prompt simulation without LLM** | ❌ | ❌ | ❌ |
+| Scaffolding | ✅ **`skillsmith init`** | ❌ mkdir + touch | ❌ | ❌ |
+| Versioning | ✅ **skillsmith.json + semver** | ❌ git only | ❌ git only | ❌ git only |
+| Registry | ✅ **GitHub-based (free)** | ❌ | ❌ | ❌ |
+| Install | ✅ **`npm i -g skillsmith`** | ❌ git clone | ❌ curl \| bash | ❌ git clone |
+| Dependency-free runtime | ✅ **Node.js built-ins only** | ✅ | ❌ | ✅ |
+| CI/CD ready | ✅ **Exit codes, JSON validation** | ❌ | ❌ | ❌ |
+| Open source | ✅ **MIT, free forever** | ✅ | ✅ | ❌ varies |
+
+**The bottom line:** If you write AI agent skills for more than one framework — or even if you just want structure and validation — skillsmith saves you an hour per skill. Zero config. Zero lock-in.
+
+---
+
+## ⚡ Quick Start
+
+```bash
+# Install
 npm install -g skillsmith
-```
 
-Or run instantly without installing:
-
-```bash
-npx skillsmith --help
-```
-
-### Prerequisites
-
-- [Node.js 18+](https://nodejs.org/)
-- Any AI agent (OpenCode, Claude Code, Cursor)
-
-## 🚀 Quick Start
-
-### 1. Create your first skill
-
-```bash
+# Create your first skill
 skillsmith init my-skill
 cd my-skill
 ```
 
-This creates:
+### What you get
 
 ```
 my-skill/
-├── SKILL.md              # ← Your skill definition (canonical format)
-├── skillsmith.json        # ← Metadata (name, version, frameworks)
+├── SKILL.md              # ← Your skill (canonical format)
+├── skillsmith.json        # ← Metadata
 ├── prompts/
-│   ├── example.md         # ← Example prompts to test
+│   ├── example.md         # ← Example prompts
 │   └── test-cases.md      # ← Test cases
-└── README.md              # ← Skill documentation
+└── README.md
 ```
 
-### 2. Edit `SKILL.md`
+### Write your skill
 
 ```markdown
 ---
@@ -121,47 +123,66 @@ You are an expert TypeScript reviewer.
 # Behaviors
 - Check for proper type annotations
 - Identify unused imports
+- Suggest generic constraints
 
 # Constraints
 - Do not suggest `any` types
 - Keep feedback under 200 words
 ```
 
-### 3. Test your skill
+### Test it
 
 ```bash
 skillsmith test . --prompt "Review this TypeScript function"
 ```
 
-```
-skillsmith — Testing my-skill v0.1.0
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-✓ SKILL.md format valid
-✓ skillsmith.json valid
-✓ Framework compatibility: claude ✅ cursor ✅ opencode ✅
-✓ Prompt simulation: passed
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-All checks passed.
-```
-
-### 4. Export to every framework
+### Export to every framework
 
 ```bash
-# Export to all supported frameworks at once
+# All frameworks at once
 skillsmith export . --all
+
+# Or one at a time
+skillsmith export . --framework claude
+skillsmith export . --framework cursor
+skillsmith export . --framework opencode
 ```
 
-| Framework | Generated File | Command |
-|-----------|---------------|---------|
-| **Claude Code** | `.claude/skills/my-skill.md` | `skillsmith export . --framework claude` |
-| **Cursor** | `.cursor/rules/my-skill.mdc` | `skillsmith export . --framework cursor` |
-| **OpenCode** | `.opencode/skills/my-skill.md` | `skillsmith export . --framework opencode` |
+| Framework | Output | Generated File |
+|-----------|--------|---------------|
+| **Claude Code** | `[Name]` + markdown | `.claude/skills/my-skill.md` |
+| **Cursor** | YAML frontmatter `.mdc` | `.cursor/rules/my-skill.mdc` |
+| **OpenCode** | YAML frontmatter `.md` | `.opencode/skills/my-skill.md` |
 
-### 5. Publish to the community
+### Publish to the community
 
 ```bash
 skillsmith publish .
 ```
+
+---
+
+## 📦 Installation
+
+### Global install (recommended)
+
+```bash
+npm install -g skillsmith
+```
+
+### Run without installing
+
+```bash
+npx skillsmith --help
+```
+
+### Prerequisites
+
+- **Node.js 18+** — any modern version works
+- **Your AI agent of choice** — OpenCode, Claude Code, or Cursor
+- **Zero API keys, zero accounts, zero config**
+
+---
 
 ## 🔧 CLI Reference
 
@@ -171,7 +192,7 @@ Scaffold a new skill project.
 
 | Option | Description |
 |--------|-------------|
-| `--template <framework>` | Use specific framework template (claude, cursor, opencode) |
+| `--template <framework>` | Use specific framework as default (claude, cursor, opencode) |
 
 ### `skillsmith test <skill-path>`
 
@@ -179,7 +200,7 @@ Validate skill structure and run prompt simulations.
 
 | Option | Description |
 |--------|-------------|
-| `--prompt <text>` | Test with a specific prompt |
+| `--prompt <text>` | Test with a custom prompt instead of prompt files |
 
 ### `skillsmith export <skill-path>`
 
@@ -188,60 +209,26 @@ Export skill to framework-specific formats.
 | Option | Description |
 |--------|-------------|
 | `--framework <name>` | Target framework (claude, cursor, opencode) |
-| `--all` | Export to all supported frameworks |
+| `--all` | Export to all supported frameworks at once |
 
 ### `skillsmith publish <skill-path>`
 
-Validate and prepare skill for publishing to the GitHub registry.
+Validate skill and show step-by-step instructions for publishing to GitHub.
 
 ### `skillsmith list`
 
-List installed local skills.
+List skills installed in `~/.skillsmith/`.
 
 | Option | Description |
 |--------|-------------|
-| `--remote` | List available skills from the registry |
+| `--remote` | List available skills from the GitHub registry |
 
-## 🏗 How It Works
+---
 
-```mermaid
-graph LR
-    A[SKILL.md] --> B{skillsmith}
-    B --> C[validate]
-    B --> D[test]
-    B --> E[export]
-    B --> F[publish]
-    C --> G[Format check]
-    C --> H[Metadata check]
-    D --> I[Prompt simulation]
-    E --> J[Claude .md]
-    E --> K[Cursor .mdc]
-    E --> L[OpenCode .md]
-    F --> M[GitHub Registry]
-```
+## 🧠 Canonical Format
 
-## 🗺 Roadmap
-
-- [ ] **Cursor rules deep support** — glob patterns, file-type-specific skills
-- [ ] **Claude Code CLAUDE.md** — generate project-level CLAUDE.md from skills
-- [ ] **Skill dependencies** — skills that depend on other skills
-- [ ] **`skillsmith install`** — install from registry by name
-- [ ] **Template marketplace** — community templates for skill patterns
-- [ ] **VS Code extension** — visual skill editor
-- [ ] **Human-friendly skill summary** — generate markdown docs from skills
-- [ ] **CI/CD integration** — auto-validate skills in GitHub Actions
-
-## 🗺 Supported Frameworks
-
-| Framework | Export Format | Path | Status |
-|-----------|--------------|------|--------|
-| **Claude Code** | `[Name]` + markdown | `.claude/skills/` | ✅ |
-| **Cursor** | YAML frontmatter + `.mdc` | `.cursor/rules/` | ✅ |
-| **OpenCode** | YAML frontmatter + markdown | `.opencode/skills/` | ✅ |
-
-## 📦 Canonical Skill Format
-
-Every skill uses a single `SKILL.md` file with YAML frontmatter:
+<details>
+<summary><b>📝 SKILL.md</b> — the single source of truth (click to expand)</summary>
 
 ```markdown
 ---
@@ -253,7 +240,7 @@ frameworks: [claude, cursor, opencode]
 ---
 
 # Instruction
-[Natural language instructions]
+[Natural language instructions for the AI agent]
 
 # Behaviors
 - [Specific behavior 1]
@@ -263,19 +250,138 @@ frameworks: [claude, cursor, opencode]
 - [Constraint 1]
 - [Constraint 2]
 ```
+</details>
 
-Plus `skillsmith.json` for metadata:
+<details>
+<summary><b>📋 skillsmith.json</b> — metadata and versioning (click to expand)</summary>
 
 ```json
 {
   "name": "my-skill",
   "version": "0.1.0",
   "description": "What this skill does",
-  "frameworks": ["claude", "cursor", "opencode"]
+  "author": "",
+  "license": "MIT",
+  "frameworks": ["claude", "cursor", "opencode"],
+  "keywords": ["ai-agent", "skill"],
+  "repository": {
+    "type": "github",
+    "url": "https://github.com/FMATheNomad/my-skill"
+  }
+}
+```
+</details>
+
+<details>
+<summary><b>📁 Framework Export Formats</b> (click to expand)</summary>
+
+| Framework | File | Format |
+|-----------|------|--------|
+| **Claude Code** | `.claude/skills/<name>.md` | `[Name]` + `[Description]` + free-form markdown |
+| **Cursor** | `.cursor/rules/<name>.mdc` | YAML frontmatter (`description`, `globs`) + markdown body |
+| **OpenCode** | `.opencode/skills/<name>.md` | YAML frontmatter (`name`, `description`) + markdown body |
+</details>
+
+---
+
+## 🔄 CI/CD Integration
+
+### GitHub Actions — Validate Skills on Push
+
+```yaml
+# .github/workflows/skillsmith.yml
+name: Validate Skills
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install -g skillsmith
+      - run: skillsmith test ./my-skill
+```
+
+### Pre-commit Hook — Validate Before Every Commit
+
+```bash
+#!/bin/sh
+# .git/hooks/pre-commit
+SKILL_DIRS=$(git diff --cached --name-only --diff-filter=ACM | grep -oP '.*(?=/SKILL\.md)' | sort -u)
+for dir in $SKILL_DIRS; do
+  skillsmith test "$dir" || exit 1
+done
+```
+
+### Package.json Script — Validate in Your Workflow
+
+```json
+{
+  "scripts": {
+    "validate-skills": "skillsmith test ./skills/my-skill"
+  }
 }
 ```
 
-## 🛠 Development
+---
+
+## 🛠 Configuration
+
+skillsmith is **zero-config by design**. Everything works out of the box.
+
+But you can customize via `~/.skillsmith/config.json`:
+
+```json
+{
+  "author": "FMATheNomad",
+  "license": "MIT",
+  "defaultFramework": "opencode"
+}
+```
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| `author` | `""` | Default author for new skills |
+| `license` | `"MIT"` | Default license for new skills |
+| `defaultFramework` | `"opencode"` | Default framework template |
+| `registryUrl` | `"https://raw.githubusercontent.com/skillsmith-skills/index/main"` | Registry URL |
+
+---
+
+## 🏗 How It Works
+
+```mermaid
+graph LR
+    A[SKILL.md] --> B{skillsmith}
+    B --> C[Validate]
+    B --> D[Test]
+    B --> E[Export]
+    B --> F[Publish]
+    C --> G[Structure + Frontmatter]
+    D --> H[Prompt Simulation]
+    E --> I[Claude Code .md]
+    E --> J[Cursor .mdc]
+    E --> K[OpenCode .md]
+    F --> L[GitHub Registry]
+```
+
+---
+
+## 🗺 Roadmap
+
+- [ ] **Cursor glob patterns** — file-type-specific rules per skill
+- [ ] **`skillsmith install`** — one-command install from registry
+- [ ] **Human-readable docs** — generate markdown docs from SKILL.md
+- [ ] **Skill composition** — import behaviors from other skills
+- [ ] **Template marketplace** — community templates for common patterns
+- [ ] **VS Code extension** — visual skill editor
+- [ ] **Registry search** — `skillsmith search <keyword>`
+
+---
+
+## 🧑‍💻 Development
 
 ```bash
 git clone https://github.com/FMATheNomad/skillsmith
@@ -290,63 +396,60 @@ npm test
 ```
 src/
 ├── cli.ts                # Entry point (Commander)
-├── commands/             # CLI command implementations
+├── commands/             # CLI commands
 │   ├── init.ts           # skillsmith init
 │   ├── test.ts           # skillsmith test
 │   ├── export.ts         # skillsmith export
 │   ├── publish.ts        # skillsmith publish
 │   └── list.ts           # skillsmith list
-├── formats/              # Framework format parsers/generators
+├── formats/              # Framework format converters
 │   ├── base.ts           # SkillDefinition interface
 │   ├── claude.ts         # Claude Code ↔ canonical
 │   ├── cursor.ts         # Cursor ↔ canonical
 │   └── opencode.ts       # OpenCode ↔ canonical
 ├── engine/               # Core engine
-│   ├── validator.ts      # Validate skill structure
-│   ├── sandbox.ts        # Simulate skill execution
-│   └── tester.ts         # Run full test suite
-├── registry/             # Registry clients
+│   ├── validator.ts      # Structure validation
+│   ├── sandbox.ts        # Prompt simulation
+│   └── tester.ts         # Full test suite runner
+├── registry/             # Registry client
 │   └── github.ts         # GitHub-based registry
 └── utils/                # Shared utilities
 ```
 
-## 🤝 Contributing
+### Adding a New Framework
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for how to:
+1. Create a format file in `src/formats/` implementing `SkillFormat`
+2. Export `parse()` (framework → canonical) and `generate()` (canonical → framework)
+3. Register in `src/formats/base.ts`
+4. Add export case in `src/commands/export.ts`
+5. Add tests in `tests/formats/`
 
-- Add support for a new agent framework
-- Improve the testing engine
-- Fix bugs or add features
-- Submit skills to the registry
+---
 
-## 📚 References
+## 📜 License
 
-- [OpenCode Skills Documentation](https://opencode.ai/docs/skills)
-- [Claude Code Skills](https://docs.anthropic.com/en/docs/claude-code/skills)
-- [Cursor Rules](https://docs.cursor.com/context/rules-for-ai)
-- [skills.sh Directory](https://skills.sh)
-- [FMA Software Labs](https://fmasoftwarelabs.up.railway.app)
+MIT © [FMA Software Labs](https://github.com/FMATheNomad)
 
 ---
 
 <div align="center">
-
-## ⭐️ Support the Project ⭐️
-
-**Built by a solo founder who got tired of rewriting skills for every AI agent framework.**  
-If skillsmith saves you time, please support it — every bit counts:
-
-[![Star](https://img.shields.io/badge/⭐️_Star_this_Repo-1_click-yellow?style=for-the-badge)](https://github.com/FMATheNomad/skillsmith/stargazers)
-[![Sponsor](https://img.shields.io/badge/%E2%9D%A4%EF%B8%8F_Sponsor_on_GitHub-Support_a_solo_founder-30363D?style=for-the-badge&logo=githubsponsors)](https://github.com/sponsors/FMATheNomad)
-[![Share](https://img.shields.io/badge/🐦_Share_on_X-Tell_the_world-000000?style=for-the-badge&logo=x)](https://x.com/intent/tweet?text=⚒️%20Write%20AI%20agent%20skills%20once%2C%20export%20to%20%40ClaudeCode%2C%20%40cursor_ai%20%26%20%40opencode_ai%20%E2%80%94%20like%20npm%20for%20agent%20capabilities.%20Free%20%26%20open%20source.%20🔧&url=https://github.com/FMATheNomad/skillsmith)
-
----
-
-*Write once. Export everywhere. Ship faster.*  
-*Free for everyone. MIT licensed.*
-
-[![FMA Software Labs](https://img.shields.io/badge/FMA%20Software%20Labs-000000?style=for-the-badge&logo=github)](https://fmasoftwarelabs.up.railway.app)
-[![X / Twitter](https://img.shields.io/badge/Follow-%40fmathenomad-000000?style=for-the-badge&logo=x)](https://x.com/fmathenomad)
-[![GitHub](https://img.shields.io/badge/GitHub-%40FMATheNomad-000000?style=for-the-badge&logo=github)](https://github.com/FMATheNomad)
-
+  <sub>Built with ❤️ for developers who are tired of rewriting skills for every AI agent framework.</sub>
+  <br>
+  <sub>If this tool saves you time, please ⭐ star it.</sub>
+  <br><br>
+  <a href="https://github.com/sponsors/FMATheNomad">
+    <img src="https://img.shields.io/badge/sponsor-30363D?style=for-the-badge&logo=GitHub-Sponsors&logoColor=#white" alt="Sponsor">
+  </a>
+  <a href="https://github.com/FMATheNomad/skillsmith/stargazers">
+    <img src="https://img.shields.io/github/stars/FMATheNomad/skillsmith?style=for-the-badge&logo=github" alt="Stars">
+  </a>
+  <a href="https://x.com/intent/tweet?text=⚒️%20Write%20AI%20agent%20skills%20once%2C%20export%20to%20@ClaudeCode%2C%20@cursor_ai%20%26%20@opencode_ai%20%E2%80%94%20like%20npm%20for%20agent%20capabilities.%20Free%20%26%20open%20source.&url=https://github.com/FMATheNomad/skillsmith">
+    <img src="https://img.shields.io/badge/share-000000?style=for-the-badge&logo=x" alt="Share on X">
+  </a>
+  <br><br>
+  <sub>
+    <a href="https://fmasoftwarelabs.up.railway.app">FMA Software Labs</a> ·
+    <a href="https://x.com/fmathenomad">@fmathenomad</a> ·
+    <a href="https://github.com/FMATheNomad">GitHub</a>
+  </sub>
 </div>
